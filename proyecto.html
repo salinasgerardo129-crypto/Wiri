@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EcoVida — Productos Naturales</title>
+
+<!-- Fuentes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* === Estilos integrados === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Lato", sans-serif;
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.9)
+    ),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80")
+      center/cover no-repeat;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+/* === Encabezado === */
+.site-header {
+  background: linear-gradient(90deg, #8bc34a, #9c27b0);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 1rem;
+}
+
+.logo {
+  width: 60px;
+  border-radius: 50%;
+}
+
+.main-nav a {
+  color: white;
+  margin: 0 0.75rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: #d1ffe3;
+}
+
+/* === Botones === */
+.btn {
+  background-color: #3f51b5; /* Azul oscuro */
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background-color: #8bc34a; /* Verde pastel */
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background-color: #9c27b0; /* Lila brillante */
+}
+
+/* === Hero === */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.hero-text {
+  flex: 1 1 45%;
+}
+
+.hero-text h2 {
+  font-size: 2.4rem;
+  color: #2c2c2c;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* === Productos === */
+.productos {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.productos h3 {
+  font-size: 2rem;
+  color: #3f51b5;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #ffffffcc;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.price {
+  font-weight: bold;
+  color: #9c27b0;
+}
+
+/* === Nosotros === */
+.nosotros {
+  background: linear-gradient(135deg, #c8e6c9, #ede7f6);
+  padding: 3rem 1rem;
+  border-radius: 15px;
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+
+.nosotros h3 {
+  color: #3f51b5;
+  margin-bottom: 1rem;
+}
+
+/* === Contacto === */
+.contacto {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.contacto form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.contacto label {
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.contacto input,
+.contacto textarea {
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* === Footer === */
+.site-footer {
+  background-color: #3f51b5;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.site-footer .socials {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="https://cdn-icons-png.flaticon.com/512/4249/4249572.png" alt="EcoVida logo" class="logo" />
+    </div>
+    <nav class="main-nav">
+      <a href="#">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="cart">
+      <button id="cart-btn">Carrito (<span id="cart-count">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2>Productos naturales para tu día a día</h2>
+        <p>Cuidá el planeta con pequeñas decisiones. Productos sostenibles y amigables con el medio ambiente.</p>
+        <a href="#productos" class="btn primary">Ver productos</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1e1?auto=format&fit=crop&w=800&q=80" alt="Productos naturales" />
+      </div>
+    </div>
+  </section>
+
+  <section id="productos" class="productos">
+    <h3>Productos destacados</h3>
+    <div class="grid productos-grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1615486364546-58f4b3d922e2?auto=format&fit=crop&w=600&q=80" alt="Jabón artesanal" />
+        <div class="card-body">
+          <h4>Jabón artesanal</h4>
+          <p class="price">$4.50</p>
+          <button class="btn add-btn" data-name="Jabón artesanal" data-price="4.5">Agregar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Botella reutilizable" />
+        <div class="card-body">
+          <h4>Botella reutilizable</h4>
+          <p class="price">$12.00</p>
+          <button class="btn add-btn" data-name="Botella reutilizable" data-price="12">Agregar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1542444459-db4a1d6e4c4d?auto=format&fit=crop&w=600&q=80" alt="Té natural" />
+        <div class="card-body">
+          <h4>Té natural</h4>
+          <p class="price">$6.00</p>
+          <button class="btn add-btn" data-name="Té natural" data-price="6">Agregar</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <h3>Nosotros</h3>
+    <p>En EcoVida creemos en productos que respetan el medio ambiente y la salud. Nuestra misión es facilitar opciones sostenibles al alcance de todos.</p>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h3>Contacto</h3>
+    <form id="contact-form">
+      <label for="name">Nombre</label>
+      <input id="name" type="text" required />
+      <label for="email">Email</label>
+      <input id="email" type="email" required />
+      <label for="message">Mensaje</label>
+      <textarea id="message" rows="4"></textarea>
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2025 EcoVida — Productos naturales. Todos los derechos reservados.</p>
+  <div class="socials">Redes: Instagram | Facebook</div>
+</footer>
+
+<script>
+const addButtons = document.querySelectorAll('.add-btn');
+const cartCount = document.getElementById('cart-count');
+let count = 0;
+
+addButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    count++;
+    cartCount.textContent = count;
+    alert(btn.dataset.name + ' agregado al carrito (precio: $' + btn.dataset.price + ')');
+  });
+});
+
+const contactForm = document.getElementById('contact-form');
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert('Gracias por contactarnos, ' + document.getElementById('name').value + '!');
+  contactForm.reset();
+});
+</script>
+</body>
+</html>
